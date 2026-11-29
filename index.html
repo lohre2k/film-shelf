@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Film Shelf</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #241d27;
+      --paper: #f8f2e9;
+      --accent: #940716;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font: 1rem/1.55 system-ui, sans-serif;
+    }
+
+    header, main {
+      width: min(64rem, calc(100% - 2rem));
+      margin-inline: auto;
+    }
+
+    header { padding: 3rem 0 1.5rem; }
+    h1, h2, h3 { font-family: Georgia, serif; line-height: 1.1; }
+    h1 { margin: .1em 0 .35em; font-size: clamp(2.5rem, 8vw, 5rem); }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+    .films {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+      gap: 1rem;
+      list-style: none;
+      padding: 0;
+    }
+
+    .films li {
+      display: grid;
+      padding: 1rem;
+      border: 1px solid #a88f89;
+      border-radius: .45rem;
+      background: #fffaf3;
+    }
+
+    .lane {
+      color: var(--accent);
+      font-size: .85rem;
+      font-weight: 750;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Film Shelf</h1>
+    <!-- Day 1: Write your own introduction and replace one film below. -->
+    <p>A personal shelf for finding a movie that fits the evening.</p>
+    <a href="#collection">Browse the collection</a>
+  </header>
+  <main>
+    <section aria-labelledby="collection">
+      <h2 id="collection">The collection</h2>
+      <ul class="films">
+        <li>
+          <p class="lane">LIFE</p>
+          <h3>The Straight Story</h3>
+          <p>For a quiet evening and a long road.</p>
+        </li>
+        <li>
+          <p class="lane">CINEMA</p>
+          <h3>What Happened Was…</h3>
+          <p>For a close look at two people trying to connect.</p>
+        </li>
+        <li>
+          <p class="lane">PLEASURE</p>
+          <h3>Haunt</h3>
+          <p>For a night when a good scare sounds like fun.</p>
+        </li>
+        <li>
+          <p class="lane">LOVE</p>
+          <h3>Love Streams</h3>
+          <p>The neverending beauty of all of us.</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
