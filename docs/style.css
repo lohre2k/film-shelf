@@ -23,8 +23,6 @@ body {
 .shelf {
   width: min(78.6%, 73rem);
   margin-inline: auto;
-  position: relative;
-  inset-inline-start: max(-3.05vw, -2.85rem);
   container-type: inline-size;
 }
 
