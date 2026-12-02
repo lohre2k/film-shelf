@@ -8,6 +8,15 @@ const caption = `${movieTitle} (${releaseYear})`;
 
 const category = "LOVE"
 
+import { films } from "./films.mjs";
+import { visibleFilms } from "./shelf.mjs";
+
+console.table(visibleFilms(films, "horror", " HAU "));
+
+console.log(films.length);
+console.log(films[1].genres[0]);
+console.log(films[0].genres.includes["love"]);
+
 subtitle.textContent = caption;
 
 console.log(typeof movieTitle, typeof releaseYear, typeof wouldRecomend, category.trim().toLowerCase() === "love");
