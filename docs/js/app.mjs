@@ -6,18 +6,42 @@ const wouldRecomend = true;
 const releaseYear = 1984;
 const caption = `${movieTitle} (${releaseYear})`;
 
-const category = "LOVE"
+const results = document.querySelector(".movie-results");
+const heading = document.createElement("h2");
+heading.textContent = "Love Streams (1984)";
+results.append(heading);
+
+const category = "LOVE";
 
 import { films } from "./films.mjs";
 import { visibleFilms } from "./shelf.mjs";
 
-console.table(visibleFilms(films, "horror", " HAU "));
+const film = films.find(item => item.id === "haunt");
 
-console.log(films.length);
-console.log(films[1].genres[0]);
-console.log(films[0].genres.includes["love"]);
 
-subtitle.textContent = caption;
+const genreSelect = document.querySelector("#genre");
+const decadeSelect = document.querySelector("#decade");
+const findButton = document.querySelector(".find-button");
 
-console.log(typeof movieTitle, typeof releaseYear, typeof wouldRecomend, category.trim().toLowerCase() === "love");
-console.log(caption);
+function handleFind()
+{
+   const matches = visibleFilms(films, genreSelect.value, decadeSelect.value);
+   console.table(matches);
+}
+
+findButton.addEventListener("click",handleFind);
+
+function makeFilmCard(film)
+{
+    const card = document.createElement("article");
+    card.className = "film-card";
+    const heading = document.createElement("h2");
+    heading.textContent = `${film.title} (${film.year})`;
+    const note = document.createElement("p"); 
+    note.textContent = film.note;
+    card.append(heading,note);
+    return card;
+}
+
+const card = makeFilmCard(film);
+results.replaceChildren(card);

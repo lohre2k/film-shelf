@@ -16,24 +16,25 @@ export function searchTitles(records, rawQuery)
 }
 
 
- /* This function is responsible for filtering the movies according to the user's query */
-export function visibleFilms(catalog, genre, query)
-{
-    const searchText = query.trim().toLowerCase();
+ /* This function is responsible for filtering the movies according to the user's genre and decades choices*/
+export function visibleFilms(catalog, genre, decade) {
     const matches = [];
-    
+
     for (const film of catalog) {
-        const matchesGenre = genre === "all" || film.genres.includes(genre);
-        const titleText = film.title.trim().toLowerCase();
-        const matchesTitle = titleText.includes(searchText);
-        
-        if (matchesGenre && matchesTitle){
+        const matchesGenre =
+            genre === "all" || film.genres.includes(genre);
+
+        const matchesDecade = /* It checks the movie's year, and if it is between the selected decade, it passes.  */
+            decade === "all" || 
+            (
+                film.year >= Number(decade) &&
+                film.year < Number(decade) + 10
+            );
+
+        if (matchesGenre && matchesDecade) {
             matches.push(film);
         }
-        
-        
     }
-    
+
     return matches;
-    
 }
