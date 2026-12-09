@@ -1,32 +1,34 @@
 console.log("Film Shelf is awake - this is a javascript test.")
+
 const subtitle = document.querySelector(".tagline");  /* This is referencing the subtitle from the film shelf. yes its obvious but i still want to note it. */
 
-const movieTitle = "Love Streams";
-const wouldRecomend = true;
-const releaseYear = 1984;
-const caption = `${movieTitle} (${releaseYear})`;
+
 
 const results = document.querySelector(".movie-results");
 const heading = document.createElement("h2");
-heading.textContent = "Love Streams (1984)";
-results.append(heading);
 
-const category = "LOVE";
+
 
 import { films } from "./films.mjs";
-import { visibleFilms } from "./shelf.mjs";
-
-const film = films.find(item => item.id === "haunt");
+import { chooseOne, visibleFilms } from "./shelf.mjs";
 
 
 const genreSelect = document.querySelector("#genre");
 const decadeSelect = document.querySelector("#decade");
 const findButton = document.querySelector(".find-button");
 
+
 function handleFind()
 {
    const matches = visibleFilms(films, genreSelect.value, decadeSelect.value);
-   console.table(matches);
+   
+   const film = chooseOne(matches);
+    if(film === null){
+        results.textContent = "No matching films. Try a different genre or decade.";
+        return;
+    }
+    
+    results.replaceChildren(makeFilmCard(film));
 }
 
 findButton.addEventListener("click",handleFind);

@@ -38,3 +38,10 @@ export function visibleFilms(catalog, genre, decade) {
 
     return matches;
 }
+
+export function chooseOne(items, random = Math.random) {
+    if (items.length === 0 ) return null;
+    const index = Math.floor(random() * items.length);
+    return items[index];
+    
+}
