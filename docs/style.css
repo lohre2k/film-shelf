@@ -8,7 +8,9 @@
   --button: #fff0f0;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -22,8 +24,19 @@ body {
 }
 
 /* Controls use the same normal font as the rest of the website. */
-button, select, input, textarea { font: inherit; }
-h1, h2, h3, p { margin: 0; font-weight: 400; }
+button,
+select,
+input,
+textarea {
+  font: inherit;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+  font-weight: 400;
+}
 
 .shelf {
   width: min(100% - 3rem, 76rem);
@@ -31,7 +44,9 @@ h1, h2, h3, p { margin: 0; font-weight: 400; }
   padding-block: 1rem 5rem;
 }
 
-.masthead { text-align: center; }
+.masthead {
+  text-align: center;
+}
 
 h1 {
   font-size: clamp(3rem, 10vw, 9rem);
@@ -67,7 +82,9 @@ h1 {
   align-items: end;
 }
 
-.field { min-width: 0; }
+.field {
+  min-width: 0;
+}
 
 .field label {
   display: block;
@@ -90,7 +107,21 @@ h1 {
   cursor: pointer;
 }
 
-.field option { background: var(--background); color: var(--text); }
+.field option {
+  background: var(--background);
+  color: var(--text);
+}
+
+.film-card {
+  padding: 1.5rem;
+  border: solid 1px black
+}
+
+.film-card p {
+  margin-top: 0.75rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
 
 .find-button {
   display: block;
@@ -108,20 +139,40 @@ h1 {
   cursor: pointer;
 }
 
-.find-button:hover { background: #fff; }
-/* This outline surrounds the focused control, not the letters. */
-select:focus-visible, button:focus-visible {
+.find-button:hover {
+  background: #fff;
+}
+select:focus-visible,
+button:focus-visible {
   outline: 3px solid #fff;
   outline-offset: 6px;
 }
 
 /* Stack the controls on phones. */
 @media (max-width: 38rem) {
-  .shelf { width: min(100% - 2rem, 30rem); padding-top: 2rem; }
-  h1 { font-size: clamp(2.5rem, 11vw, 4rem); }
-  .movie-finder { margin-top: 3.5rem; }
-  .filters { grid-template-columns: 1fr; gap: 2rem; }
-  .field label { margin-bottom: 0.75rem; font-size: 2rem; }
-  .field select { min-height: 4rem; }
-  .find-button { min-height: 4rem; margin-top: 2rem; }
+  .shelf {
+    width: min(100% - 2rem, 30rem);
+    padding-top: 2rem;
+  }
+  h1 {
+    font-size: clamp(2.5rem, 11vw, 4rem);
+  }
+  .movie-finder {
+    margin-top: 3.5rem;
+  }
+  .filters {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .field label {
+    margin-bottom: 0.75rem;
+    font-size: 2rem;
+  }
+  .field select {
+    min-height: 4rem;
+  }
+  .find-button {
+    min-height: 4rem;
+    margin-top: 2rem;
+  }
 }

@@ -14,26 +14,41 @@
       <p class="tagline">a movie recommendation tool</p>
     </header>
 
-    <section class="genres" aria-label="Film genres">
-      <article class="genre genre--love">
-        <h2 class="genre-title">love</h2>
-        <div class="poster" aria-hidden="true"></div>
-      </article>
+    <!-- Layout only: these controls do not search for films yet. -->
+    <section class="movie-finder" aria-label="Movie preferences">
+      <div class="filters">
+        <div class="field">
+          <label for="genre">GENRE</label>
+          <select id="genre" name="genre">
+            <option value="all">Any genre</option>
+            <option value="love">Love</option>
+            <option value="horror">Horror</option>
+            <option value="comedy">Comedy</option>
+            <option value="classic">Classic</option>
+          </select>
+        </div>
 
-      <article class="genre genre--horror">
-        <h2 class="genre-title">horror</h2>
-        <div class="poster" aria-hidden="true"></div>
-      </article>
+        <div class="field">
+          <label for="decade">DECADE</label>
+          <select id="decade" name="decade">
+            <option value="all">Any decade</option>
+            <option value="1920">1920s</option>
+            <option value="1930">1930s</option>
+            <option value="1940">1940s</option>
+            <option value="1950">1950s</option>
+            <option value="1960">1960s</option>
+            <option value="1970">1970s</option>
+            <option value="1980">1980s</option>
+            <option value="1990">1990s</option>
+            <option value="2000">2000s</option>
+            <option value="2010">2010s</option>
+            <option value="2020">2020s</option>
+          </select>
+        </div>
+      </div>
 
-      <article class="genre genre--comedy">
-        <h2 class="genre-title">comedy</h2>
-        <div class="poster" aria-hidden="true"></div>
-      </article>
-
-      <article class="genre genre--classic">
-        <h2 class="genre-title">classic</h2>
-        <div class="poster" aria-hidden="true"></div>
-      </article>
+      <!-- type="button" means clicking does not submit or reload the page. -->
+      <button class="find-button" type="button">FIND A MOVIE</button>
     </section>
   </main>
 </body>

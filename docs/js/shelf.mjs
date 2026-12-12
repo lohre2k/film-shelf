@@ -15,6 +15,12 @@ export function searchTitles(records, rawQuery)
     return matches;
 }
 
+export function recordPick(history,id)
+{
+    const updatedHistory = [id, ...history].slice(0,5);  
+    return updatedHistory;
+    
+}
 
  /* This function is responsible for filtering the movies according to the user's genre and decades choices*/
 export function visibleFilms(catalog, genre, decade) {

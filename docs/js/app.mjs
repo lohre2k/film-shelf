@@ -1,6 +1,13 @@
 console.log("Film Shelf is awake - this is a javascript test.")
 
-const subtitle = document.querySelector(".tagline");  /* This is referencing the subtitle from the film shelf. yes its obvious but i still want to note it. */
+import { films } from "./films.mjs";
+import { chooseOne, visibleFilms, recordPick } from "./shelf.mjs";
+
+let recentIds =  [];
+
+
+const subtitle = document.querySelector(".tagline");  
+/* This is referencing the subtitle from the film shelf. yes its obvious but i still want to note it. */
 
 
 
@@ -9,8 +16,6 @@ const heading = document.createElement("h2");
 
 
 
-import { films } from "./films.mjs";
-import { chooseOne, visibleFilms } from "./shelf.mjs";
 
 
 const genreSelect = document.querySelector("#genre");
@@ -18,10 +23,23 @@ const decadeSelect = document.querySelector("#decade");
 const findButton = document.querySelector(".find-button");
 
 
+function renderHistory()
+{
+    const nodes = [];
+    for (const id of recentIds) {
+        const film = films.find(item => item.id === id);
+        if(!film) continue;
+        const li = document.createElement("li");
+        li.textContent = `${film.title} (${film.year})`;
+        nodes.push(li);
+    }
+    document.querySelector(".recent-picks").replaceChildren(...nodes);
+}
+
 function handleFind()
 {
    const matches = visibleFilms(films, genreSelect.value, decadeSelect.value);
-   
+
    const film = chooseOne(matches);
     if(film === null){
         results.textContent = "No matching films. Try a different genre or decade.";
@@ -29,6 +47,8 @@ function handleFind()
     }
     
     results.replaceChildren(makeFilmCard(film));
+    recentIds = recordPick(recentIds, film.id);
+    renderHistory();
 }
 
 findButton.addEventListener("click",handleFind);
@@ -45,5 +65,3 @@ function makeFilmCard(film)
     return card;
 }
 
-const card = makeFilmCard(film);
-results.replaceChildren(card);
